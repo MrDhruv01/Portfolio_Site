@@ -591,131 +591,131 @@
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        // document.addEventListener('DOMContentLoaded', function () {
 
-            // ✅ Initialize EmailJS
-            (function () {
-                emailjs.init("ebNmN4xiBs2ZErLoO");
-            })();
+        //     // ✅ Initialize EmailJS
+        //     (function () {
+        //         emailjs.init("ebNmN4xiBs2ZErLoO");
+        //     })();
 
-            // Mobile menu toggle
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
+        //     // Mobile menu toggle
+        //     const menuBtn = document.getElementById('menu-btn');
+        //     const mobileMenu = document.getElementById('mobile-menu');
 
-            menuBtn.addEventListener('click', function () {
-                menuBtn.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
+        //     menuBtn.addEventListener('click', function () {
+        //         menuBtn.classList.toggle('open');
+        //         mobileMenu.classList.toggle('open');
+        //     });
 
-            // Smooth scrolling
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
+        //     // Smooth scrolling
+        //     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        //         anchor.addEventListener('click', function (e) {
+        //             e.preventDefault();
 
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
+        //             const targetId = this.getAttribute('href');
+        //             if (targetId === '#') return;
 
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        if (menuBtn.classList.contains('open')) {
-                            menuBtn.classList.remove('open');
-                            mobileMenu.classList.remove('open');
-                        }
+        //             const targetElement = document.querySelector(targetId);
+        //             if (targetElement) {
+        //                 if (menuBtn.classList.contains('open')) {
+        //                     menuBtn.classList.remove('open');
+        //                     mobileMenu.classList.remove('open');
+        //                 }
 
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
+        //                 window.scrollTo({
+        //                     top: targetElement.offsetTop - 80,
+        //                     behavior: 'smooth'
+        //                 });
+        //             }
+        //         });
+        //     });
 
-            // Active nav on scroll
-            const sections = document.querySelectorAll('section');
-            const navItems = document.querySelectorAll('.nav-item');
-            const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+        //     // Active nav on scroll
+        //     const sections = document.querySelectorAll('section');
+        //     const navItems = document.querySelectorAll('.nav-item');
+        //     const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
 
-            window.addEventListener('scroll', function () {
-                let current = '';
+        //     window.addEventListener('scroll', function () {
+        //         let current = '';
 
-                sections.forEach(section => {
-                    if (pageYOffset >= section.offsetTop - 200) {
-                        current = section.getAttribute('id');
-                    }
-                });
+        //         sections.forEach(section => {
+        //             if (pageYOffset >= section.offsetTop - 200) {
+        //                 current = section.getAttribute('id');
+        //             }
+        //         });
 
-                navItems.forEach(item => {
-                    item.classList.remove('nav-active');
-                    if (item.getAttribute('href') === `#${current}`) {
-                        item.classList.add('nav-active');
-                    }
-                });
+        //         navItems.forEach(item => {
+        //             item.classList.remove('nav-active');
+        //             if (item.getAttribute('href') === `#${current}`) {
+        //                 item.classList.add('nav-active');
+        //             }
+        //         });
 
-                mobileNavItems.forEach(item => {
-                    item.classList.remove('nav-active');
-                    if (item.getAttribute('href') === `#${current}`) {
-                        item.classList.add('nav-active');
-                    }
-                });
-            });
+        //         mobileNavItems.forEach(item => {
+        //             item.classList.remove('nav-active');
+        //             if (item.getAttribute('href') === `#${current}`) {
+        //                 item.classList.add('nav-active');
+        //             }
+        //         });
+        //     });
 
-            // ✅ EMAIL  (THIS IS THE IMPORTANT PART)
-            const contactForm = document.getElementById('contact-form');
-            const submitBtn = document.getElementById('submit-btn');
-            const btnText = document.getElementById('btn-text');
-            const formStatus = document.getElementById('form-status');
+        //     // ✅ EMAIL  (THIS IS THE IMPORTANT PART)
+        //     const contactForm = document.getElementById('contact-form');
+        //     const submitBtn = document.getElementById('submit-btn');
+        //     const btnText = document.getElementById('btn-text');
+        //     const formStatus = document.getElementById('form-status');
 
-            if (contactForm) {
-                contactForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
+        //     if (contactForm) {
+        //         contactForm.addEventListener('submit', function (e) {
+        //             e.preventDefault();
 
-                    // 🔄 Loading state
-                    submitBtn.disabled = true;
-                    btnText.innerText = "Sending...";
+        //             // 🔄 Loading state
+        //             submitBtn.disabled = true;
+        //             btnText.innerText = "Sending...";
 
-                    emailjs.send("service_6zyypkl", "template_i2wagrj", {
-                        from_name: document.getElementById("name").value,
-                        from_email: document.getElementById("email").value,
-                        subject: document.getElementById("subject").value,
-                        message: document.getElementById("message").value
-                    })
-                        .then(function () {
-                            // ✅ Success UI
-                            btnText.innerText = "Sent!";
-                            submitBtn.classList.remove("bg-blue-500");
-                            submitBtn.classList.add("bg-green-500");
+        //             emailjs.send("service_6zyypkl", "template_i2wagrj", {
+        //                 from_name: document.getElementById("name").value,
+        //                 from_email: document.getElementById("email").value,
+        //                 subject: document.getElementById("subject").value,
+        //                 message: document.getElementById("message").value
+        //             })
+        //                 .then(function () {
+        //                     // ✅ Success UI
+        //                     btnText.innerText = "Sent!";
+        //                     submitBtn.classList.remove("bg-blue-500");
+        //                     submitBtn.classList.add("bg-green-500");
 
-                            formStatus.classList.remove("hidden");
+        //                     formStatus.classList.remove("hidden");
 
-                            contactForm.reset();
+        //                     contactForm.reset();
 
-                            // Reset after 3 sec
-                            setTimeout(() => {
-                                btnText.innerText = "Send Message";
-                                submitBtn.classList.remove("bg-green-500");
-                                submitBtn.classList.add("bg-blue-500");
-                                submitBtn.disabled = false;
-                                formStatus.classList.add("hidden");
-                            }, 3000);
+        //                     // Reset after 3 sec
+        //                     setTimeout(() => {
+        //                         btnText.innerText = "Send Message";
+        //                         submitBtn.classList.remove("bg-green-500");
+        //                         submitBtn.classList.add("bg-blue-500");
+        //                         submitBtn.disabled = false;
+        //                         formStatus.classList.add("hidden");
+        //                     }, 3000);
 
-                        }, function (error) {
-                            // ❌ Error state
-                            btnText.innerText = "Failed!";
-                            submitBtn.classList.add("bg-red-500");
+        //                 }, function (error) {
+        //                     // ❌ Error state
+        //                     btnText.innerText = "Failed!";
+        //                     submitBtn.classList.add("bg-red-500");
 
-                            setTimeout(() => {
-                                btnText.innerText = "Send Message";
-                                submitBtn.classList.remove("bg-red-500");
-                                submitBtn.classList.add("bg-blue-500");
-                                submitBtn.disabled = false;
-                            }, 3000);
+        //                     setTimeout(() => {
+        //                         btnText.innerText = "Send Message";
+        //                         submitBtn.classList.remove("bg-red-500");
+        //                         submitBtn.classList.add("bg-blue-500");
+        //                         submitBtn.disabled = false;
+        //                     }, 3000);
 
-                            console.log(error);
-                        });
-                });
-            }
+        //                     console.log(error);
+        //                 });
+        //         });
+        //     }
 
-        });
+        // });
     </script>
 </body>
 
